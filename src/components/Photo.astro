@@ -1,0 +1,7 @@
+---
+import { images } from '../lib/content.js';
+import { asset } from '../lib/routes.js';
+const { name, class: className, eager = false, decorative = false, id } = Astro.props;
+const [file, alt] = images[name];
+---
+<img id={id} class={className} src={asset('images/' + file)} srcset={name === 'hero' ? asset('images/hero-small.webp') + ' 900w, ' + asset('images/hero.webp') + ' 1536w' : undefined} sizes={name === 'hero' ? '100vw' : undefined} alt={decorative ? '' : alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />

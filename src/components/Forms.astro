@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { business, reservation, ordering } from '../lib/content.js';
+const { kind } = Astro.props;
+const booking = kind === 'reservation';
+const events = kind === 'event';
+const checkout = kind === 'checkout';
+const message = kind === 'contact';
+const buttonLabel = { reservation: 'Review reservation', event: 'Review enquiry', contact: 'Review message', checkout: 'Review demo checkout' }[kind];
+---
+<form class="demo-form" data-demo-form={kind}>
+  <div data-form-fields>
+    <p class="fine form-disclosure">{business.transaction} Please use sample contact details.</p>
+    <noscript><p class="fine">Enable JavaScript to try this demonstration.</p></noscript>
+    {booking && <fieldset>
+      <legend>Your evening</legend>
+      <div class="field-grid">
+        <label>Date <input type="date" name="date" required aria-describedby="date-note" /></label>
+        <label>Time <select name="time" required disabled><option value="">Choose a date first</option></select></label>
+        <label>Guests <select name="guests" required>{Array.from({length: reservation.maxGuests}, (_, index) => <option value={index + 1} selected={index === 1}>{index + 1} {index === 0 ? 'guest' : 'guests'}</option>)}</select></label>
+        <label>Seating <select name="seating">{reservation.seating.map(value => <option>{value}</option>)}</select></label>
+        <label>Special occasion <select name="occasion">{reservation.occasions.map(value => <option>{value}</option>)}</select></label>
+        <label>Dietary requirements <input name="dietary" maxlength="160" placeholder="Optional" /></label>
+      </div>
+      <p class="fine" id="date-note">Demo times in {business.city}. Dinner service {business.serviceDays}.</p>
+    </fieldset>}
+    {events && <fieldset>
+      <legend>Your event</legend>
+      <div class="field-grid">
+        <label>Preferred date <input type="date" name="date" required /></label>
+        <label>Guests <input type="number" name="guests" min={reservation.eventMinGuests} max={reservation.eventMaxGuests} required placeholder={reservation.eventMinGuests + '–' + reservation.eventMaxGuests} /></label>
+        <label class="wide">Event type <select name="event"><option>Private dinner</option><option>Birthday or celebration</option><option>Corporate dinner</option><option>Exclusive use</option></select></label>
+        <label class="wide">Event details <textarea name="details" rows="3" maxlength="600" placeholder="Optional"></textarea></label>
+      </div>
+    </fieldset>}
+    {message && <fieldset><legend>Your message</legend><label>How can we help? <textarea name="message" rows="4" required maxlength="600"></textarea></label></fieldset>}
+    <fieldset>
+      <legend>{checkout ? 'Checkout details' : 'Your details'}</legend>
+      <div class="field-grid">
+        <label>Name <input name="name" autocomplete="off" maxlength="100" required placeholder="Alex Example" /></label>
+        <label>Email <input type="email" name="email" autocomplete="off" maxlength="160" required placeholder="alex@example.com" /></label>
+        {booking && <label>Phone <input type="tel" name="phone" autocomplete="off" maxlength="30" required placeholder="0400 000 000" /></label>}
+        {checkout && <label data-pickup hidden>Pickup time <select name="pickup" disabled>{ordering.pickup.map(value => <option>{value}</option>)}</select></label>}
+        {checkout && <label data-recipient hidden>Voucher recipient email <input type="email" name="recipient" autocomplete="off" maxlength="160" placeholder="Optional" disabled /></label>}
+      </div>
+    </fieldset>
+    <button type="submit" class="button button-primary" disabled>{buttonLabel} <Icon name="arrow" size={15} /></button>
+  </div>
+  <section data-form-review class="form-result" hidden tabindex="-1">
+    <p class="eyebrow"><span></span> DEMONSTRATION ONLY</p>
+    <h2>Review your details</h2>
+    <dl data-summary></dl>
+    <div class="result-actions">
+      <button type="button" class="button button-primary" data-confirm>Simulate confirmation <Icon name="arrow" size={15} /></button>
+      <button type="button" class="button button-outline" data-edit>Edit details</button>
+    </div>
+  </section>
+  <section data-form-success class="form-result" hidden tabindex="-1">
+    <p class="eyebrow"><span></span> DEMONSTRATION ONLY</p>
+    <h2 data-success-title></h2>
+    <p data-reference></p>
+    <p>{business.transaction}</p>
+    <button type="button" class="button button-outline" data-reset>Start again</button>
+  </section>
+</form>

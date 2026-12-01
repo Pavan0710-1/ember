@@ -1,0 +1,57 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { allergensNotice, business } from '../lib/content.js';
+import { url } from '../lib/routes.js';
+const { items, page, canOrder = false, filters = true } = Astro.props;
+const categories = [...new Set(items.map(item => item.category))];
+const hasDietFilters = items.some(item => item.diet.length);
+const links = [['Food', 'menu'], ['Drinks', 'drinks'], ['Seasonal', 'seasonal'], ['Takeaway', 'takeaway'], ['QR menu', 'qr']];
+---
+<section class:list={['menu-section', 'section-space', page === 'qr' && 'compact-menu', page === 'drinks' && 'cream bar-menu', page === 'seasonal' && 'seasonal-menu']} data-menu aria-label="Menu selection">
+  <div class="wrap">
+    <nav class="menu-tabs" aria-label="Menus">
+      {links.map(([label, route]) => <a href={url(route)} aria-current={route === page ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <p class="fine menu-disclaimer">{allergensNotice}</p>
+    {filters && <div class="filter-bar" hidden data-filters>
+      <label>Category <select data-category><option value="">All categories</option>{categories.map(category => <option>{category}</option>)}</select></label>
+      {hasDietFilters && <label>Dietary preference <select data-diet><option value="">All dishes</option><option>Vegetarian</option><option>Vegan</option><option>Vegan option</option></select></label>}
+      <p role="status" class="fine" data-filter-total></p>
+    </div>}
+    <div class="menu-list">
+      {categories.map(category => (
+        <section class="menu-group" data-menu-group>
+          <h2>{category}</h2>
+          <div>
+            {items.filter(item => item.category === category).map(item => (
+              <article class="menu-row" id={item.id} data-dish data-category={item.category} data-diet={item.diet.join('|')}>
+                {item.photo && <div class="menu-thumb"><Photo name={item.photo} /></div>}
+                <div class="menu-info">
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
+                  {item.diet.length > 0 && <p class="diet">{item.diet.join(' · ')}</p>}
+                  <details>
+                    <summary>Allergens & pairing</summary>
+                    <p><strong>Sample allergens</strong> {item.allergens.join(', ')}.</p>
+                    <p><strong>Suggested pairing</strong> {item.pairing}.</p>
+                  </details>
+                </div>
+                <div class="menu-price">
+                  <strong>{new Intl.NumberFormat(business.locale, { style: 'currency', currency: business.currency, maximumFractionDigits: 0 }).format(item.price)}</strong>
+                  {canOrder && <button type="button" class="add-button" data-add={item.id} aria-label={'Add ' + item.name} disabled><Icon name="plus" size={14} /> Add</button>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="empty" data-menu-empty hidden>No dishes match these filters.</p>
+    </div>
+    {canOrder && <a class="button button-primary menu-cart" href={url('cart')}>View demo cart <Icon name="arrow" size={15} /></a>}
+    {page === 'qr' && <section class="qr-share" data-qr>
+      <div><h2>Share the table menu</h2><p>Scan on another phone to open this menu.</p><button type="button" data-copy class="button button-outline" disabled>Copy menu link <Icon name="arrow" size={15} /></button></div>
+      <img data-qr-image alt="QR code for the EMBER table menu" width="142" height="142" hidden />
+    </section>}
+  </div>
+</section>

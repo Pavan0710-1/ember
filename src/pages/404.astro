@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/routes.js';
+---
+<Site page="404" title="Page not found" description="Return to the EMBER homepage.">
+  <section class="interior-hero without-photo"><div class="wrap interior-title"><p class="eyebrow"><span></span> Page not found</p><h1 class="display">Back to the hearth.</h1><a class="text-link" href={url()}>Return home <Icon name="arrow" size={15} /></a></div></section>
+</Site>

@@ -1,0 +1,89 @@
+---
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Menu from '../components/Menu.astro';
+import Forms from '../components/Forms.astro';
+import { business, pages, menu, drinks, editorial, faqs, images, ordering, reservation } from '../lib/content.js';
+import { url, asset } from '../lib/routes.js';
+
+export function getStaticPaths() {
+  return Object.keys(pages).map(page => ({ params: { page } }));
+}
+
+const { page } = Astro.params;
+const config = pages[page];
+const isMenu = ['menu', 'drinks', 'seasonal', 'takeaway', 'qr'].includes(page);
+const forms = { reservations: 'reservation', events: 'event', contact: 'contact', cart: 'checkout' };
+const items = { menu, drinks, seasonal: menu.filter(item => item.seasonal), takeaway: menu.filter(item => item.takeaway), qr: menu };
+const gallery = [
+  ['room', 'The dining room'], ['octopus', 'Charred octopus'], ['hero', 'The wood-fired grill'], ['table', 'A seat at the table'], ['chef', 'At the hearth'], ['negroni', 'From the bar'], ['tart', 'Something sweet'],
+];
+---
+<Site page={page} title={config.title} description={config.description + ' EMBER is a fictional Melbourne restaurant.'}>
+  <section class:list={['interior-hero', 'page-' + page, !config.image && 'without-photo']}>
+    {config.image && <div class="interior-media"><Photo name={config.image} eager decorative /></div>}
+    <div class="wrap interior-title">
+      <p class="eyebrow"><span></span> {config.eyebrow}</p>
+      <h1 class="display">{config.heading}</h1>
+      <p>{config.description}</p>
+      {page === 'reservations' && <a class="text-link" href="#booking">Choose your date <Icon name="down" size={15} /></a>}
+    </div>
+  </section>
+
+  {isMenu && <Menu items={items[page]} page={page} canOrder={page === 'takeaway'} />}
+
+  {['story', 'kitchen'].includes(page) && <>
+    <section class:list={['wrap', 'section-space', 'editorial', page === 'kitchen' && 'editorial-reverse']}>
+      <div class="story-media media-reveal"><Photo name={page === 'story' ? 'table' : 'hero'} /></div>
+      <div>
+        {editorial[page].map(([title, copy]) => <div class="editorial-block"><h2 class="display">{title}</h2><p>{copy}</p></div>)}
+        <a class="text-link" href={url(page === 'story' ? 'kitchen' : 'menu')}>{page === 'story' ? 'Explore the kitchen' : 'Explore the food menu'} <Icon name="diagonal" size={15} /></a>
+      </div>
+    </section>
+    <section class="cream statement"><div class="wrap"><p>{page === 'story' ? 'The best seat is by the fire.' : 'The last of the heat belongs to dessert.'}</p><a class="text-link" href={url('reservations')}>Book a demonstration table <Icon name="diagonal" size={15} /></a></div></section>
+  </>}
+
+  {page === 'gallery' && <section class="wrap section-space gallery-grid" aria-label="Restaurant photographs" data-gallery>
+    {gallery.map(([key, caption]) => <figure><a href={asset('images/' + images[key][0])} data-gallery-image data-description={caption} data-alt={images[key][1]} aria-label={'View photograph: ' + caption}><div class="gallery-media"><Photo name={key} /></div></a><figcaption>{caption} <Icon name="diagonal" size={15} /></figcaption></figure>)}
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <button type="button" class="lightbox-close" aria-label="Close photograph" autofocus><Icon name="close" size={25} /></button>
+      <img alt="" />
+      <div class="lightbox-controls"><button type="button" data-prev aria-label="Previous photograph">←</button><p id="lightbox-title"></p><button type="button" data-next aria-label="Next photograph">→</button></div>
+    </dialog>
+  </section>}
+
+  {page === 'reservations' && <section id="booking" class="wrap section-space form-layout">
+    <aside><p class="eyebrow"><span></span> THE DINING ROOM</p><h2 class="display">Make an evening of it.</h2><p>Dinner service runs {business.serviceDays}. For groups of {reservation.eventMinGuests} or more, explore our private dining options.</p><a class="text-link" href={url('events')}>Private dining <Icon name="diagonal" size={14} /></a></aside>
+    <Forms kind={forms[page]} />
+  </section>}
+
+  {page === 'events' && <>
+    <section class="cream"><div class="wrap section-space event-options">{editorial.events.map(([title, copy]) => <div><h2 class="display">{title}</h2><p>{copy}</p></div>)}</div></section>
+    <section class="wrap section-space form-layout"><aside><p class="eyebrow"><span></span> PRIVATE DINING</p><h2 class="display">Tell us what you’re planning.</h2></aside><Forms kind={forms[page]} /></section>
+  </>}
+
+  {page === 'vouchers' && <section class="wrap section-space voucher-layout">
+    <div class="voucher-visual" aria-hidden="true"><Icon name="flame" size={40} /><span>{business.name}</span><small>FIRE DINING · GIFT VOUCHER</small></div>
+    <div><p class="eyebrow"><span></span> DEMONSTRATION VOUCHER</p><h2 class="display">Choose your amount.</h2><p>Try buying a digital gift voucher. Demo vouchers have no monetary value and no email is sent.</p>
+      <fieldset class="voucher-amounts"><legend>Voucher amount (AUD)</legend>{ordering.voucherAmounts.map((amount, index) => <label><input type="radio" name="amount" value={amount} checked={index === 1} /> <span>${amount}</span></label>)}</fieldset>
+      <button type="button" class="button button-primary" data-add-voucher disabled>Add demo voucher <Icon name="plus" size={16} /></button>
+      <a class="text-link voucher-cart" href={url('cart')}>View cart <Icon name="arrow" size={15} /></a>
+    </div>
+  </section>}
+
+  {page === 'visit' && <section class="wrap section-space visit-layout">
+    <div><p class="eyebrow"><span></span> DINNER SERVICE</p><h2 class="display">Opening hours</h2><dl class="hours">{business.hours.map(([day, hours]) => <div><dt>{day}</dt><dd>{hours}</dd></div>)}</dl></div>
+    <div class="visit-location"><Icon name="pin" size={31} /><h2 class="display">{business.precinct}</h2><p>EMBER is a portfolio concept with no physical venue. The map opens the Fitzroy neighbourhood.</p>{business.phone && <p><a href={'tel:' + business.phone}>{business.phone}</a></p>}{business.email && <p><a href={'mailto:' + business.email}>{business.email}</a></p>}<a class="text-link" href={business.map}>Explore the neighbourhood <Icon name="diagonal" size={15} /></a></div>
+  </section>}
+
+  {page === 'contact' && <section class="wrap section-space form-layout contact-layout">
+    <div class="faq"><h2 class="display">Frequently asked questions</h2>{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    <Forms kind={forms[page]} />
+  </section>}
+
+  {page === 'cart' && <section class="wrap section-space cart-layout" data-cart>
+    <div><h2 class="display">Order summary</h2><div data-cart-items></div><p data-cart-empty>Your demonstration cart is empty.</p><p class="cart-total" data-cart-total hidden><span>Total (AUD)</span><strong></strong></p><div class="cart-links"><a class="text-link" href={url('takeaway')}>Browse takeaway <Icon name="arrow" size={14} /></a><a class="text-link" href={url('vouchers')}>Browse vouchers <Icon name="arrow" size={14} /></a></div></div>
+    <div data-checkout hidden><Forms kind={forms[page]} /></div>
+  </section>}
+</Site>
