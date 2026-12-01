@@ -82,8 +82,7 @@ export function start() {
 
   const motion = gsap.context(() => {
     if (hero) {
-      gsap.fromTo('.hero-title span', { yPercent: 70 }, { yPercent: 0, duration: .86, ease: 'power3.out' });
-      gsap.fromTo('.hero-tagline', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .72, delay: .12, ease: 'power2.out', clearProps: 'clipPath' });
+      gsap.fromTo('.hero-title > *', { yPercent: 70 }, { yPercent: 0, duration: .86, ease: 'power3.out' });
       gsap.to('.hero-plate', {
         yPercent: animation.heroParallax,
         ease: 'none',

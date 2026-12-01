@@ -108,8 +108,10 @@ export const pages = {
 };
 
 export const home = {
-  eyebrow: 'WOOD-FIRED DINING  /  MELBOURNE',
-  headline: 'Where fire meets flavour.',
+  eyebrow: 'FITZROY, MELBOURNE  /  WOOD-FIRED DINING',
+  titleLine: 'Dinner by',
+  titleAccent: 'firelight.',
+  scenes: [['The grill', 'hero'], ['The room', 'room'], ['The bar', 'negroni']],
   intro: 'Seasonal Australian produce, cooked over an open flame in the heart of Melbourne.',
   philosophyTitle: 'The art of cooking with fire.',
   philosophy: 'At EMBER, the fire sets the pace. Vegetables roast slowly in the coals, well-aged cuts meet the grill, and the last of the heat softens fruit for dessert.',

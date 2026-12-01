@@ -387,3 +387,66 @@ textarea { resize: vertical; }
   .bag, .mobile-toggle { width: 31px; }
   .hero-actions .button { padding-inline: 9px; }
 }
+
+/* The home spread pairs broad photographic crops with oversized editorial type. */
+.hero-title { font: 400 clamp(92px, 8.7vw, 155px)/.83 var(--serif); letter-spacing: -.045em; padding: .08em .1em .11em 0; margin-left: -.04em; }
+.hero-title em { display: block; color: #f4ac7d; font-weight: 400; }
+.hero-eyebrow { margin-bottom: 18px; }
+.hero-description { font-size: 16px; max-width: 335px; margin-top: 9px; }
+.hero-actions .button-outline { border: 0; border-bottom: 1px solid #ba9984; padding-inline: 2px; min-height: 35px; align-self: center; }
+.hero-actions { gap: 24px; }
+.hero-actions .button-primary { background: var(--paper); border-color: var(--paper); }
+.hero-actions .button-primary:hover { background: #f1ad83; }
+.hero-bottom { bottom: 27px; }
+.scene-picker { display: flex; align-items: center; background: #100d0bd9; padding: 4px 13px; gap: 13px; border: 1px solid #957157; }
+.scene-picker button { color: #eadaca; background: none; border: 0; border-bottom: 1px solid transparent; padding: 8px 0; font-size: 11px; font-weight: 600; }
+.scene-picker button[aria-pressed=true] { color: #ffc69e; border-bottom-color: currentColor; }
+.service-strip { background: #eae0cf; color: #30231c; }
+.service-grid svg { color: #984c2a; }
+.service-grid small { color: #614f40; }
+.service-grid a + a { border-color: #cdbca9; }
+.service-grid a:hover strong { color: #924124; }
+.kitchen-spread { position: relative; padding: 0 13% 12% 0; }
+.inset-photo { position: absolute; bottom: 0; right: 0; width: 42%; background: var(--paper); padding: 6px; transform: rotate(3deg); box-shadow: 0 12px 30px #0006; }
+.inset-photo img { width: 100%; aspect-ratio: 1.14; object-fit: cover; }
+.inset-photo figcaption { color: var(--ink); padding: 4px; font: italic 19px var(--serif); }
+.interior-title .display { max-width: 11em; }
+.page-story .display, .page-gallery .display { margin-inline: auto; }
+.page-menu + .menu-section .menu-group h2 { font-style: italic; }
+@media(min-width:801px) {
+ .hero-plate { left: 27%; width: 73%; }
+ .hero-shade { background: linear-gradient(90deg,#110d0b 19%,#110d0bdb 30%,transparent 58%),linear-gradient(0deg,#100c09b0,transparent 27%); }
+ .hero-plate img { object-position: 61% 55%; }
+ .hero-inner { padding-top: 82px; }
+ .feature-grid { grid-template-columns: 1.25fr .87fr .87fr; }
+ .feature-item:first-child .feature-image { aspect-ratio: .94; }
+ .feature-item:last-child { margin-top: 84px; }
+ .page-kitchen .display, .page-seasonal .display { font-style: italic; }
+}
+@media(max-width:600px) {
+ .hero-title { font-size: clamp(78px, 20vw, 111px); }
+ .hero-eyebrow { margin-bottom: 12px; font-size: 9px; }
+ .hero-inner { padding-bottom: 91px; }
+ .hero-description { font-size: 14px; max-width: 270px; }
+ .hero-actions { gap: 15px; }
+ .hero-bottom { bottom: 15px; }
+ .scene-picker { gap: 9px; padding: 2px 7px; }
+ .scene-picker button { font-size: 10px; }
+ .kitchen-spread { order: 2; }
+}
+
+/* A printed menu spread and a photographic contact sheet for the gallery. */
+.page-menu + .menu-section { color-scheme: light; background: #eee4d4; color: #2b201a; --accent: #8b4026; --muted: #614f43; --rule: #c4b4a1; }
+.page-menu + .menu-section .menu-price > strong { color: #362218; }
+.page-menu + .menu-section select { background: #f7f0e5; color: #322119; }
+.page-menu + .menu-section .menu-group { margin-top: 38px; }
+.page-menu + .menu-section .menu-thumb { aspect-ratio: 1; }
+@media(min-width:900px) {
+ .page-menu + .menu-section .menu-group { display: grid; grid-template-columns: minmax(160px,.36fr) 1fr; gap: 24px; }
+ .page-menu + .menu-section .menu-group h2 { padding-top: 12px; }
+ .page-gallery { min-height: 530px; text-align: left; }
+ .page-gallery .interior-title h1, .page-gallery .interior-title > p { margin-inline: 0; }
+ .page-gallery .eyebrow { justify-content: start; }
+ .page-gallery .interior-media { inset-inline-start: 33%; }
+ .page-gallery::before { background: linear-gradient(90deg,#191310 23%,#191310c4 40%,transparent 75%),linear-gradient(0deg,#130d0acc,transparent 60%); }
+}
