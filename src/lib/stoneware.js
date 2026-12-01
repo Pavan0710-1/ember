@@ -4,7 +4,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // Original wheel-thrown profiles. The gradual rings catch the grazing side light.
 export function mount(canvas) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1 : 1.5));
+  const gl = renderer.getContext();
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const software = info && /swiftshader|llvmpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  const compact = software || innerWidth < 700;
+  renderer.setPixelRatio(software ? .5 : Math.min(devicePixelRatio, compact ? 1 : 1.5));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -32,15 +36,16 @@ export function mount(canvas) {
   const bronze = new T.MeshStandardMaterial({color:0xad633e,metalness:.87,roughness:.29});
   function dish(radius,depth,level,offset=0){
     const profile=[new T.Vector2(.001,.035),new T.Vector2(radius*.34,.035),new T.Vector2(radius*.37,0)];
-    for(let i=0;i<=80;i++){
-      const t=i/80;
+    const steps=compact ? 28 : 60;
+    for(let i=0;i<=steps;i++){
+      const t=i/steps;
       profile.push(new T.Vector2(radius*(.38+.62*t),.045+depth*t**1.6));
     }
-    for(let i=80;i>=0;i--){
-      const t=i/80;
+    for(let i=steps;i>=0;i--){
+      const t=i/steps;
       profile.push(new T.Vector2(radius*(.001+.999*t),.087+depth*t**2.7+.0012*Math.cos(100*t)));
     }
-    const mesh=new T.Mesh(new T.LatheGeometry(profile,96),glaze);
+    const mesh=new T.Mesh(new T.LatheGeometry(profile,compact ? 48 : 96),glaze);
     mesh.position.set(offset,level,0);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
     const lip=new T.Mesh(new T.TorusGeometry(radius,.012,8,128),bronze);
     lip.rotation.x=Math.PI/2;lip.position.set(offset,level+depth+.068,0);group.add(lip);
@@ -54,7 +59,7 @@ export function mount(canvas) {
   spoon.position.set(1.62,.13,.86);spoon.rotation.y=.57;
   const floor=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshStandardMaterial({color:0x161411,roughness:.8}));
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-  const key=new T.DirectionalLight(0xffbd87,4.5);key.position.set(3,5,-2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.015;scene.add(key);
+  const key=new T.DirectionalLight(0xffbd87,4.5);key.position.set(3,5,-2);key.castShadow=true;key.shadow.mapSize.setScalar(compact ? 256 : 1024);key.shadow.normalBias=.015;scene.add(key);
   const fill=new T.DirectionalLight(0xb9cede,1.9);fill.position.set(-4,2,2);scene.add(fill);
   let yaw=0, pointerX=0, pointerY=0, drag, frame=0, visible=true;
   function render(){
