@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Menu from '../components/Menu.astro';
+import MenuShowcase from '../components/MenuShowcase.astro';
 import Forms from '../components/Forms.astro';
 import { business, pages, menu, drinks, editorial, faqs, images, ordering, reservation } from '../lib/content.js';
 import { url, asset } from '../lib/routes.js';
@@ -21,7 +22,7 @@ const gallery = [
 ];
 ---
 <Site page={page} title={config.title} description={config.description + ' EMBER is a fictional Melbourne restaurant.'}>
-  <section class:list={['interior-hero', 'page-' + page, !config.image && 'without-photo']}>
+  {page === 'menu' ? <MenuShowcase /> : <section class:list={['interior-hero', 'page-' + page, !config.image && 'without-photo']}>
     {config.image && <div class="interior-media"><Photo name={config.image} eager decorative /></div>}
     <div class="wrap interior-title">
       <p class="eyebrow"><span></span> {config.eyebrow}</p>
@@ -29,7 +30,7 @@ const gallery = [
       <p>{config.description}</p>
       {page === 'reservations' && <a class="text-link" href="#booking">Choose your date <Icon name="down" size={15} /></a>}
     </div>
-  </section>
+  </section>}
 
   {isMenu && <Menu items={items[page]} page={page} canOrder={page === 'takeaway'} />}
 

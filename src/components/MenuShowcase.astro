@@ -1,0 +1,53 @@
+---
+import Photo from './Photo.astro';
+import { menu, pages } from '../lib/content.js';
+const dishes = menu.filter(item => item.photo);
+---
+<section class="menu-showcase page-menu">
+  <div class="wrap showcase-layout">
+    <div class="showcase-intro"><p class="eyebrow"><span></span>{pages.menu.eyebrow}</p><h1 class="display">{pages.menu.heading}</h1><p>{pages.menu.description}</p><a class="text-link" href="#menu-selection">Browse all dishes ↓</a></div>
+    <div class="dish-deck" role="region" aria-label="Featured dishes">
+      <div class="dish-stack">
+        {dishes.map((dish, i) => <figure class="dish-print" hidden={i !== 0}><Photo name={dish.photo} eager={i === 0} /><figcaption><a href={'#' + dish.id}>{dish.name} ↗</a><span>${dish.price}</span></figcaption></figure>)}
+      </div>
+      <div class="deck-controls" hidden><button aria-label="Previous featured dish">←</button><span aria-live="polite"></span><button aria-label="Next featured dish">→</button></div>
+    </div>
+  </div>
+</section>
+<script>
+  import { play } from '../lib/reveal.js';
+  const deck = document.querySelector('.dish-deck');
+  if (deck) {
+    const prints = [...deck.querySelectorAll('figure')];
+    const controls = deck.querySelector('.deck-controls');
+    let index = 0;
+    const select = (step) => {
+      const old = prints[index];
+      index = (index + step + prints.length) % prints.length;
+      const current = prints[index];
+      old.hidden = true;
+      current.hidden = false;
+      controls.querySelector('span').textContent = (index + 1) + ' / ' + prints.length + ' · ' + current.querySelector('img').alt;
+      if (!step) return;
+      play(current, [
+        { transform: 'perspective(900px) translateX(' + step * 12 + '%) rotateY(' + step * -26 + 'deg) rotate(' + step * 6 + 'deg) scale(.91)' },
+        { transform: 'perspective(900px) translateX(0) rotateY(0) rotate(-1deg) scale(1)' },
+      ], 690);
+      play(current.querySelector('figcaption'), [{ clipPath:'inset(0 100% 0 0)' }, { clipPath:'inset(0)' }], 430, 110);
+    };
+    controls.hidden = false;
+    select(0);
+    const [previous, next] = controls.querySelectorAll('button');
+    previous.onclick = () => select(-1);
+    next.onclick = () => select(1);
+    let start;
+    deck.addEventListener('touchstart', event => { start = event.touches[0]; }, {passive:true});
+    deck.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) select(dx < 0 ? 1 : -1);
+      start = undefined;
+    }, {passive:true});
+  }
+</script>

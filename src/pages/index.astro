@@ -64,6 +64,7 @@ const featured = home.featured.map(id => menu.find(item => item.id === id));
 </Site>
 
 <script>
+  import { revealPhoto } from '../lib/reveal.js';
   import { images } from '../lib/content.js';
   import { asset } from '../lib/routes.js';
   const picker = document.querySelector('.scene-picker');
@@ -83,6 +84,7 @@ const featured = home.featured.map(id => menu.find(item => item.id === id));
       }
       detail.hidden = original;
       grill.hidden = !original;
+      revealPhoto(original ? grill : detail);
       picker.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
   }

@@ -1,3 +1,4 @@
+import { play, revealPhoto } from './reveal.js';
 import { ordering, reservation } from './content.js';
 import { url } from './routes.js';
 import { dateKey, nextDate, dateLabel, timeLabel, slots, money, product, validCart, cartRows, total } from './model.js';
@@ -17,6 +18,10 @@ const mobileToggle = one('.mobile-toggle');
 const mobileMenu = one('#mobile-nav');
 function showNavigation(open) {
   mobileMenu.hidden = !open;
+  if (open) {
+    play(mobileMenu, [{ clipPath: 'inset(0 0 95% 0)' }, { clipPath: 'inset(0)' }], 410);
+    all('a', mobileMenu).forEach((link, index) => play(link, [{transform:'translateX(-18px)'},{transform:'none'}], 370, index * 26));
+  }
   mobileToggle.setAttribute('aria-expanded', String(open));
   mobileToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 }
@@ -51,7 +56,12 @@ all('[data-menu]').forEach(section => {
     one('[data-filter-total]', bar).textContent = count + (count === 1 ? ' item' : ' items');
     one('[data-menu-empty]', section).hidden = count > 0;
   };
-  bar.addEventListener('change', update);
+  bar.addEventListener('change', () => {
+    update();
+    all('[data-dish]:not([hidden])', section).forEach((row, index) => {
+      play(row, [{transform: 'translateY(12px)', clipPath: 'inset(0 0 48% 0)'}, {transform: 'none', clipPath: 'inset(0)'}], 440, Math.min(index, 4) * 35);
+    });
+  });
   update();
   bar.hidden = false;
 });
@@ -84,10 +94,12 @@ if (gallery) {
   let selected = 0;
   let trigger;
   function show(index) {
+    const direction = index < selected ? -1 : 1;
     selected = (index + links.length) % links.length;
     const link = links[selected];
     const photograph = one('img', dialog);
     photograph.src = link.href;
+    revealPhoto(photograph, direction);
     photograph.alt = link.dataset.alt;
     one('#lightbox-title', dialog).textContent = link.dataset.description;
   }
