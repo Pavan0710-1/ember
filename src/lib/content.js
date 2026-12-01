@@ -33,7 +33,7 @@ export const reservation = {
   closedDays: [1, 2],
   times: ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'],
   lastTimeByDay: { 0: '20:00', 3: '20:30', 4: '20:30' },
-  seating: ['Dining room', 'Hearth counter', 'Any seating'],
+  seating: ['Dining room', 'Hearth counter', 'Private dining', 'Table for two', 'Group dining', 'Any seating'],
   occasions: ['No special occasion', 'Birthday', 'Anniversary', 'Celebration', 'Business dinner'],
 };
 
@@ -51,6 +51,10 @@ export const animation = {
 };
 
 export const images = {
+  vessels:['vessels.webp','Black stoneware and a copper spoon in grazing amber light'],
+  raw:['raw.webp','Whole carrots on a slate work surface'],
+  mushrooms:['mushrooms.webp','Seared king oyster mushrooms and white bean purée'],
+  stonefruit:['stonefruit.webp','Roasted stone fruit with coconut cream'],
   hero: ['hero.webp', 'A ribeye cooking over flames and glowing coals'],
   bread: ['bread.webp', 'Charred sourdough and cultured butter'],
   carrots: ['carrots.webp', 'Wood-roasted carrots with herbs and yoghurt'],
@@ -68,10 +72,10 @@ export const menu = [
   { id: 'carrots', category: 'To begin', name: 'Coal-Roasted Carrots', description: 'Black garlic yoghurt, toasted hazelnut, garden herbs.', price: 24, diet: ['Vegetarian', 'Vegan option'], allergens: ['Milk', 'Tree nuts'], photo: 'carrots', pairing: 'Banksia Spritz', takeaway: true, seasonal: true },
   { id: 'octopus', category: 'From the fire', name: 'Charred Octopus', description: 'Fennel, fermented chilli, preserved lemon.', price: 39, diet: [], allergens: ['Molluscs'], photo: 'octopus', pairing: 'Skin-contact Pinot Gris', takeaway: true, seasonal: true },
   { id: 'ribeye', category: 'From the fire', name: 'Wood-Fired Ribeye', description: 'Blistered shallot, bone marrow jus, black pepper.', price: 68, diet: [], allergens: ['Milk', 'Sulphites'], photo: 'steak', pairing: 'Heathcote Syrah', takeaway: true },
-  { id: 'mushrooms', category: 'From the fire', name: 'King Oyster Mushrooms', description: 'White bean purée, thyme, smoked mushroom broth.', price: 34, diet: ['Vegetarian', 'Vegan'], allergens: ['Soy'], pairing: 'Banksia Spritz', takeaway: true },
+  { id: 'mushrooms', photo:'mushrooms', category: 'From the fire', name: 'King Oyster Mushrooms', description: 'White bean purée, thyme, smoked mushroom broth.', price: 34, diet: ['Vegetarian', 'Vegan'], allergens: ['Soy'], pairing: 'Banksia Spritz', takeaway: true },
   { id: 'greens', category: 'On the side', name: 'Ember Greens', description: 'Fire-blistered broccolini, lemon, roasted pepitas.', price: 16, diet: ['Vegetarian', 'Vegan'], allergens: ['No sample allergens listed'], pairing: 'Skin-contact Pinot Gris', takeaway: true },
   { id: 'tart', category: 'Something sweet', name: 'Dark Chocolate Tart', description: 'Sour cherries, vanilla bean ice cream, cocoa nib.', price: 21, diet: ['Vegetarian'], allergens: ['Wheat', 'Milk', 'Eggs', 'Soy'], photo: 'tart', pairing: 'Ember Negroni', takeaway: true },
-  { id: 'stonefruit', category: 'Something sweet', name: 'Wood-Roasted Stone Fruit', description: 'Coconut cream, burnt honey syrup, oat crumble. Maple available for the vegan preparation.', price: 18, diet: ['Vegetarian', 'Vegan option'], allergens: ['Oats'], pairing: 'House Lemon Myrtle Soda', seasonal: true },
+  { id: 'stonefruit', photo:'stonefruit', category: 'Something sweet', name: 'Wood-Roasted Stone Fruit', description: 'Coconut cream, burnt honey syrup, oat crumble. Maple available for the vegan preparation.', price: 18, diet: ['Vegetarian', 'Vegan option'], allergens: ['Oats'], pairing: 'House Lemon Myrtle Soda', seasonal: true },
 ];
 
 export const drinks = [
@@ -91,6 +95,7 @@ export const seo = {
 };
 
 export const pages = {
+  tasting:{title:'The EMBER Experience', heading:'The EMBER Experience', eyebrow:'Tasting menu',description:'Compose a three-course demonstration dinner.'},
   menu: { title: 'Food Menu', eyebrow: 'From the hearth', heading: 'The Food Menu', description: 'Seasonal produce. A little smoke. Plenty to share.', image: 'steak' },
   drinks: { title: 'Drinks Menu', eyebrow: 'From the bar', heading: 'The Drinks List', description: 'Australian wines, house cocktails and thoughtful alcohol-free pours.', image: 'negroni' },
   seasonal: { title: 'Seasonal Specials', eyebrow: 'On the pass', heading: 'In Season', description: 'A short list that changes with the produce coming through the kitchen.', image: 'carrots' },
@@ -150,9 +155,23 @@ export const primaryNav = [
 ];
 
 export const footerNav = [
+ ['The EMBER Experience', 'tasting'],
   ['Food Menu', 'menu'], ['Drinks Menu', 'drinks'], ['Seasonal Specials', 'seasonal'], ['QR Menu', 'qr'], ['Takeaway', 'takeaway'],
   ['Our Story', 'story'], ['Chef & Kitchen', 'kitchen'], ['Gallery', 'gallery'], ['Private Dining', 'events'],
   ['Book a Table', 'reservations'], ['Gift Vouchers', 'vouchers'], ['Hours & Location', 'visit'], ['Contact & FAQs', 'contact'],
 ];
 
 export const allergensNotice = 'Sample menu and AUD prices. Dietary and allergen labels are illustrative and unverified.';
+
+export const tastings = {
+  'Signature': ['sourdough','ribeye','tart'],
+  'Vegetarian': ['carrots','mushrooms','tart'],
+  'Plant-based': ['carrots','mushrooms','stonefruit'],
+};
+export const seats = [
+  ['Dining room','room','Low light, timber banquettes and the sound of dinner service.'],
+  ['Hearth counter','chef','A close view of the coals and the kitchen pass.'],
+  ['Private dining','table','A separate setting for an evening shared with friends.'],
+  ['Table for two','table','Two places set close to the candlelight.'],
+  ['Group dining','room','A long table built around sharing plates.'],
+];

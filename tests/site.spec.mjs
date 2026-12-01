@@ -68,12 +68,14 @@ test('closed days are rejected and a reviewed reservation confirms without netwo
   await page.getByRole('combobox', { name: 'Seating', exact: true }).selectOption('Hearth counter');
   await page.getByRole('combobox', { name: 'Special occasion', exact: true }).selectOption('Birthday');
   await page.getByLabel('Dietary requirements').fill('Example only');
+  await page.getByRole('button', {name:'Continue to guest details'}).click();
   await details(page);
   await page.getByLabel('Phone').fill('0400 000 000');
   await page.getByRole('button', { name: 'Review reservation' }).click();
   await expect(page.locator('[data-summary]')).toContainText('Hearth counter');
   await page.getByRole('button', { name: 'Edit details' }).click();
   await expect(page.getByRole('combobox', { name: 'Guests', exact: true })).toHaveValue('4');
+  await page.getByRole('button', {name:'Continue to guest details'}).click();
   await page.getByRole('button', { name: 'Review reservation' }).click();
   await page.getByRole('button', { name: 'Simulate confirmation' }).click();
   await expect(page.locator('[data-form-success]')).toBeFocused();
@@ -165,4 +167,32 @@ test('scroll motion runs and can be disabled while the page is open', async ({ p
   await expect.poll(() => heroPhoto.evaluate(node => getComputedStyle(node).transform)).not.toBe('none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(() => heroPhoto.evaluate(node => getComputedStyle(node).transform)).toBe('none');
+});
+
+test('a tasting selection carries its three-course summary into booking', async ({ page }) => {
+  await page.goto('/tasting/');
+  await page.getByLabel('Choose your tasting menu').selectOption('Plant-based');
+  const chapter = page.locator('[data-course]:visible');
+  for (const dish of ['Coal-Roasted Carrots', 'King Oyster Mushrooms', 'Wood-Roasted Stone Fruit']) {
+    await expect(chapter.getByRole('heading')).toHaveText(dish);
+    await page.locator('[data-forward]').click();
+  }
+  await expect(page.locator('.tasting-summary:visible')).toContainText('AUD $76');
+  await page.getByRole('link', { name: 'Reserve this experience' }).click();
+  await expect(page.getByLabel('Dining experience')).toHaveValue('Plant-based');
+});
+
+test('photographic cover and booking stay usable when WebGL is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      if (type.startsWith('webgl')) return null;
+      return getContext.call(this, type, ...args);
+    };
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: /Explore the stoneware/ }).click();
+  await expect(page.getByText(/3D unavailable/)).toBeVisible();
+  await expect(page.locator('#vessel')).toBeHidden();
+  await expect(page.locator('.hero-actions a').first()).toHaveAttribute('href','/reservations/');
 });

@@ -57,3 +57,11 @@ npm test
 The suite builds and tests the static output, checks date availability and cart arithmetic, and exercises all page routes, the reservation and checkout flows, menu filters, QR generation, gallery keyboard controls, mobile navigation, no-JavaScript browsing and automated accessibility. For a pre-installed browser, set `CHROMIUM_PATH` to its executable path.
 
 After deploying, test the live QR and direct page links on a phone, inspect the sitemap for the final origin, and run the flows using sample contact details.
+
+## Tasting menus, seating and the stoneware study
+
+Edit the `tastings` course IDs and `seats` descriptions in `src/lib/content.js`. The tasting page derives the indicative total from the dish prices. The booking form accepts a recognised experience or seating preference from the page URL, then checks the chosen date and time again before confirmation. A real restaurant should approve each menu variant and its ingredients before publication.
+
+The opening photograph and ingredient studies are original generated assets. The interactive stoneware uses original lathed geometry, procedural glaze texture, copper rims and a spoon in Three.js (MIT). Opening the viewer loads its renderer locally. Drag horizontally or use the arrow keys to turn it. Escape closes the viewer. Resizing, pointer input and scrolling request frames while the study is visible. Closing it releases its GPU resources. The photograph remains available on devices without WebGL.
+
+For a separate root-domain hosting configuration, build with the actual domain as `SITE_URL` and `BASE_PATH=/`. The existing GitHub project Pages branch uses the repository subpath.

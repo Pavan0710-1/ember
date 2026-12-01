@@ -3,5 +3,17 @@ import { images } from '../lib/content.js';
 import { asset } from '../lib/routes.js';
 const { name, class: className, eager = false, decorative = false, id } = Astro.props;
 const [file, alt] = images[name];
+const responsive = ['hero', 'vessels'].includes(name);
+const sources = extension => ['small', 'full'].map((size, index) => {
+  const suffix = size === 'small' ? '-small' : '';
+  return asset('images/' + name + suffix + '.' + extension) + ' ' + [900,1536][index] + 'w';
+}).join(', ');
+const attributes = {
+  id, class: className, src: asset('images/' + file), alt: decorative ? '' : alt,
+  loading: eager ? 'eager' : 'lazy', decoding: 'async', fetchpriority: eager ? 'high' : undefined,
+};
 ---
-<img id={id} class={className} src={asset('images/' + file)} srcset={name === 'hero' ? asset('images/hero-small.webp') + ' 900w, ' + asset('images/hero.webp') + ' 1536w' : undefined} sizes={name === 'hero' ? '100vw' : undefined} alt={decorative ? '' : alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+{responsive ? <picture class="responsive-photo">
+  <source type="image/avif" srcset={sources('avif')} sizes="100vw" />
+  <img {...attributes} srcset={sources('webp')} sizes="100vw" />
+</picture> : <img {...attributes} />}

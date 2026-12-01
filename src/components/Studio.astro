@@ -1,0 +1,28 @@
+<div class="studio"><button class="studio-toggle" aria-expanded="false" aria-controls="vessel">Explore the stoneware in 3D ↗</button><span role="status"></span><canvas id="vessel" tabindex="0" aria-label="Interactive ceramic tableware. Drag or use left and right arrow keys to rotate." hidden></canvas></div>
+<script>
+ const host=document.querySelector('.studio'), button=host.querySelector('button'), status=host.querySelector('[role=status]');
+ let canvas=host.querySelector('canvas'),release;
+ function close(){
+   const dispose=release;release=undefined;
+   canvas.hidden=true;button.setAttribute('aria-expanded','false');button.textContent='Explore the stoneware in 3D ↗';status.textContent='';
+   dispose?.();
+ }
+ button.onclick=async()=>{
+   if(release){close();return;}
+   button.disabled=true;
+   try{
+    const {mount}=await import('../lib/stoneware.js');
+    const fresh=canvas.cloneNode(false);
+    canvas.replaceWith(fresh);canvas=fresh;bindCanvas();
+    canvas.hidden=false;release=mount(canvas);
+    button.setAttribute('aria-expanded','true');button.textContent='Close 3D view ×';
+    status.textContent='Drag to turn · ← →';canvas.focus({preventScroll:true});
+   }catch{close();status.textContent='Photography view · 3D unavailable on this device.';}
+   finally{button.disabled=false;}
+ };
+ function bindCanvas(){
+ canvas.addEventListener('webglcontextlost',event=>{if(event.target===canvas && release){close();status.textContent='Photography view restored.';}});
+ canvas.addEventListener('keydown',e=>{if(e.key==='Escape'){close();button.focus();}});
+ }
+ window.addEventListener('pagehide',close);
+</script>

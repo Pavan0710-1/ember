@@ -1,0 +1,33 @@
+---
+import {menu,tastings,allergensNotice} from '../lib/content.js';
+import Photo from './Photo.astro';
+import {url} from '../lib/routes.js';
+---
+<section class="tasting wrap section-space" data-tasting>
+ <label>Choose your tasting menu <select data-path>{Object.keys(tastings).map(name=><option>{name}</option>)}</select></label>
+ <p class="fine">{allergensNotice}</p>
+ {Object.entries(tastings).map(([name,ids],n)=><div data-edition={name} hidden={n!==0}>
+ {ids.map((id,i)=>{const d=menu.find(item=>item.id===id);return <article class="course" data-course>
+ <Photo name={d.photo}/><div><p class="eyebrow">{['To begin','From the fire','Something sweet'][i]}</p><h2 class="display">{d.name}</h2>
+ <p>{name==='Plant-based' && id==='carrots'?'Fire-roasted carrots, plant-based garlic yoghurt, hazelnut and herbs.':name==='Plant-based' && id==='stonefruit'?'Stone fruit, coconut cream, maple and oat crumble.':d.description}</p>
+ <p class="fine">Sample pairing · {d.pairing}<br/>Indicative price · AUD ${d.price}</p></div></article>})}
+ <div class="tasting-summary"><h2>Your evening</h2><p>{ids.map(id=>menu.find(d=>d.id===id).name).join(' · ')}</p><p>Indicative food total · AUD ${ids.reduce((s,id)=>s+menu.find(d=>d.id===id).price,0)}</p><a class="text-link" href={url('reservations')+'?experience='+encodeURIComponent(name)}>Reserve this experience ↗</a></div></div>)}
+ <div class="course-nav" hidden><button class="button button-outline" data-back>← Previous</button><span role="status"></span><button class="button button-primary" data-forward>Next course →</button></div>
+</section>
+<script>
+ import {revealPhoto} from '../lib/reveal.js';
+ const section=document.querySelector('[data-tasting]');
+ if(section){
+ const select=section.querySelector('select'), nav=section.querySelector('.course-nav'), back=nav.querySelector('[data-back]'),forward=nav.querySelector('[data-forward]');
+ let step=0;
+ function update(direction=1){
+  for(const edition of section.querySelectorAll('[data-edition]')){
+   edition.hidden=edition.dataset.edition!==select.value;if(edition.hidden)continue;
+   [...edition.children].forEach((chapter,i)=>{chapter.hidden=i!==step;if(i===step && chapter.querySelector('img'))revealPhoto(chapter.querySelector('img'),direction);});
+  }
+  nav.querySelector('span').textContent=step===3?'Your tasting summary':'Course '+(step+1)+' of 3';
+  back.disabled=step===0;forward.disabled=step===3;forward.textContent=step===2?'See summary →':'Next course →';
+ }
+ nav.hidden=false;update();back.onclick=()=>{step--;update(-1)};forward.onclick=()=>{step++;update()};select.onchange=()=>{step=0;update()};
+ }
+</script>

@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { business, reservation, ordering } from '../lib/content.js';
+import { business, reservation, ordering, tastings } from '../lib/content.js';
 const { kind } = Astro.props;
 const booking = kind === 'reservation';
 const events = kind === 'event';
@@ -12,12 +12,13 @@ const buttonLabel = { reservation: 'Review reservation', event: 'Review enquiry'
   <div data-form-fields>
     <p class="fine form-disclosure">{business.transaction} Please use sample contact details.</p>
     <noscript><p class="fine">Enable JavaScript to try this demonstration.</p></noscript>
-    {booking && <fieldset>
+    {booking && <fieldset data-evening>
       <legend>Your evening</legend>
       <div class="field-grid">
         <label>Date <input type="date" name="date" required aria-describedby="date-note" /></label>
         <label>Time <select name="time" required disabled><option value="">Choose a date first</option></select></label>
         <label>Guests <select name="guests" required>{Array.from({length: reservation.maxGuests}, (_, index) => <option value={index + 1} selected={index === 1}>{index + 1} {index === 0 ? 'guest' : 'guests'}</option>)}</select></label>
+        <label>Dining experience <select name="experience"><option>À la carte</option>{Object.keys(tastings).map(name=><option>{name}</option>)}</select></label>
         <label>Seating <select name="seating">{reservation.seating.map(value => <option>{value}</option>)}</select></label>
         <label>Special occasion <select name="occasion">{reservation.occasions.map(value => <option>{value}</option>)}</select></label>
         <label>Dietary requirements <input name="dietary" maxlength="160" placeholder="Optional" /></label>
@@ -34,12 +35,14 @@ const buttonLabel = { reservation: 'Review reservation', event: 'Review enquiry'
       </div>
     </fieldset>}
     {message && <fieldset><legend>Your message</legend><label>How can we help? <textarea name="message" rows="4" required maxlength="600"></textarea></label></fieldset>}
-    <fieldset>
+    {booking && <button type="button" class="button button-primary" data-details-next hidden>Continue to guest details →</button>}
+    <fieldset data-contact-step>
       <legend>{checkout ? 'Checkout details' : 'Your details'}</legend>
+      {booking && <button type="button" class="text-link back-evening" data-evening-back hidden>← Change evening</button>}
       <div class="field-grid">
         <label>Name <input name="name" autocomplete="off" maxlength="100" required placeholder="Alex Example" /></label>
         <label>Email <input type="email" name="email" autocomplete="off" maxlength="160" required placeholder="alex@example.com" /></label>
-        {booking && <label>Phone <input type="tel" name="phone" autocomplete="off" maxlength="30" required placeholder="0400 000 000" /></label>}
+        {booking && <label>Phone (optional) <input type="tel" name="phone" autocomplete="off" maxlength="30" placeholder="0400 000 000" /></label>}
         {checkout && <label data-pickup hidden>Pickup time <select name="pickup" disabled>{ordering.pickup.map(value => <option>{value}</option>)}</select></label>}
         {checkout && <label data-recipient hidden>Voucher recipient email <input type="email" name="recipient" autocomplete="off" maxlength="160" placeholder="Optional" disabled /></label>}
       </div>

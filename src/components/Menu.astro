@@ -6,7 +6,7 @@ import { url } from '../lib/routes.js';
 const { items, page, canOrder = false, filters = true } = Astro.props;
 const categories = [...new Set(items.map(item => item.category))];
 const hasDietFilters = items.some(item => item.diet.length);
-const links = [['Food', 'menu'], ['Drinks', 'drinks'], ['Seasonal', 'seasonal'], ['Takeaway', 'takeaway'], ['QR menu', 'qr']];
+const links = [['Food', 'menu'], ['Drinks', 'drinks'], ['Tasting', 'tasting'], ['Seasonal', 'seasonal'], ['Takeaway', 'takeaway'], ['QR menu', 'qr']];
 ---
 <section id="menu-selection" class:list={['menu-section', 'section-space', page === 'qr' && 'compact-menu', page === 'drinks' && 'cream bar-menu', page === 'seasonal' && 'seasonal-menu']} data-menu aria-label="Menu selection">
   <div class="wrap">

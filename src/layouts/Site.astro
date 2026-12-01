@@ -49,7 +49,7 @@ const ogImage = Astro.site ? new URL(asset(seo.socialImage), Astro.site) : undef
           <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><Icon name="menu" size={21} /></button>
         </div>
       </div>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <nav style={'--room-image:url(' + asset('images/room.webp') + ')'} class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
         {[...primaryNav, ['Book a Table', 'reservations'], ['Takeaway', 'takeaway'], ['Gift Vouchers', 'vouchers'], ['Contact & FAQs', 'contact']].map(([label, route]) => <a href={url(route)}>{label}<Icon name="diagonal" size={16} /></a>)}
       </nav>
     </header>
@@ -65,7 +65,7 @@ const ogImage = Astro.site ? new URL(asset(seo.socialImage), Astro.site) : undef
           {footerNav.map(([label, route]) => <a href={url(route)}>{label}</a>)}
         </nav>
       </div>
-      <div class="wrap footer-end"><p>{business.notice}</p><a href={business.portfolio}>Want a website like this? <Icon name="diagonal" size={13} /></a></div>
+      <div class="wrap footer-end"><p>{business.notice}</p><a href={business.portfolio}>Imagine this experience for your restaurant. <Icon name="diagonal" size={13} /></a></div>
     </footer>
     <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <script>

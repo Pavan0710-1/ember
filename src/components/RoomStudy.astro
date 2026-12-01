@@ -1,0 +1,15 @@
+---
+import {seats} from '../lib/content.js';
+import {url} from '../lib/routes.js';
+import Photo from './Photo.astro';
+---
+<section class="room-study wrap section-space"><p class="eyebrow">Around the table</p><h2 class="display">Choose your seat.</h2><p class="fine">Explore five imagined settings for your demonstration booking.</p>
+ <div class="room-composition"><div class="room-choices">{seats.map(([name],i)=><button aria-pressed={i===0?'true':'false'}>{name} <span>↗</span></button>)}</div>
+ <div>{seats.map(([name,photo,copy],i)=><figure hidden={i!==0}><Photo name={photo}/><figcaption><p>{copy}</p><a class="text-link" href={url('reservations')+'?seat='+encodeURIComponent(name)}>Choose {name.toLowerCase()} ↗</a></figcaption></figure>)}</div></div></section>
+<script>
+ import {revealPhoto} from '../lib/reveal.js';
+ const room=document.querySelector('.room-study');
+ const settings=[...room.querySelectorAll('figure')];
+ const buttons=[...room.querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((other,j)=>{other.setAttribute('aria-pressed',String(i===j));settings[j].hidden=i!==j;});revealPhoto(settings[i].querySelector('img'));});
+</script>

@@ -1,4 +1,5 @@
 ---
+import Tasting from '../components/Tasting.astro';
 import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
@@ -32,6 +33,7 @@ const gallery = [
     </div>
   </section>}
 
+  {page === 'tasting' && <Tasting />}
   {isMenu && <Menu items={items[page]} page={page} canOrder={page === 'takeaway'} />}
 
   {['story', 'kitchen'].includes(page) && <>

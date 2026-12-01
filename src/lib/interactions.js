@@ -247,13 +247,20 @@ const successTitles = {
 const references = { reservation: 'TABLE', event: 'EVENT', contact: 'MSG', checkout: 'ORDER' };
 
 const fieldLabels = {
-  date: 'Date', time: 'Time', guests: 'Guests', seating: 'Seating', occasion: 'Occasion',
+  experience:'Dining experience', date: 'Date', time: 'Time', guests: 'Guests', seating: 'Seating', occasion: 'Occasion',
   dietary: 'Dietary requirements', event: 'Event type', details: 'Event details', message: 'Message',
   name: 'Name', email: 'Email', phone: 'Phone', pickup: 'Pickup time', recipient: 'Voucher recipient',
 };
 const form = one('[data-demo-form]');
 if (form) {
   const kind = form.dataset.demoForm;
+  if(kind === 'reservation'){
+    const params=new URLSearchParams(location.search);
+    for(const [query,name] of [['experience','experience'],['seat','seating']]){
+      const field=form.elements.namedItem(name), value=params.get(query);
+      if([...field.options].some(o=>o.value===value))field.value=value;
+    }
+  }
   const fields = one('[data-form-fields]', form);
   const review = one('[data-form-review]', form);
   const success = one('[data-form-success]', form);
@@ -284,6 +291,28 @@ if (form) {
       else stage.focus();
       stage.scrollIntoView({ block: 'nearest' });
     }
+  }
+  const nextStep = one('[data-details-next]', form);
+  function guestStep(open) {
+    if (!nextStep) return;
+    one('[data-evening]', form).hidden = open;
+    one('[data-contact-step]', form).hidden = !open;
+    nextStep.hidden = open;
+    one('[data-evening-back]', form).hidden = !open;
+    submit.hidden = !open;
+  }
+  if (nextStep) {
+    guestStep(false);
+    nextStep.onclick = () => {
+      updateDates();
+      updateTimes();
+      for (const field of all('input, select', one('[data-evening]', form))) {
+        if (!field.reportValidity()) return;
+      }
+      guestStep(true);
+      form.elements.namedItem('name').focus();
+    };
+    one('[data-evening-back]', form).onclick = () => { guestStep(false); date.focus(); };
   }
   function addSummary(list, label, value) {
     const row = element('div');
@@ -316,7 +345,7 @@ if (form) {
     }
     show(review);
   });
-  one('[data-edit]', form).addEventListener('click', () => show(fields));
+  one('[data-edit]', form).addEventListener('click', () => { guestStep(false); show(fields); });
   one('[data-confirm]', form).addEventListener('click', () => {
     if (kind === 'checkout' && reviewedCart !== JSON.stringify(cart)) {
       show(fields);
@@ -324,6 +353,7 @@ if (form) {
       return;
     }
     if (time && !slots(date.value).includes(time.value)) {
+      guestStep(false);
       show(fields);
       updateDates();
       updateTimes();
@@ -345,6 +375,7 @@ if (form) {
   });
   one('[data-reset]', form).addEventListener('click', () => {
     form.reset();
+    guestStep(false);
     updateDates();
     updateTimes();
     if (kind === 'checkout') {
