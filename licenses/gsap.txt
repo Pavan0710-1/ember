@@ -1,0 +1,3 @@
+GreenSock Animation Platform
+Standard no-charge licence
+https://gsap.com/standard-license/

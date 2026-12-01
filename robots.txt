@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pavan0710-1.github.io/ember/sitemap.xml
