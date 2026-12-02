@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { business, reservation, ordering, tastings } from '../lib/content.js';
+import { business, reservation, ordering, tastings, pairingFlights } from '../lib/content.js';
 const { kind } = Astro.props;
 const booking = kind === 'reservation';
 const events = kind === 'event';
@@ -19,6 +19,7 @@ const buttonLabel = { reservation: 'Review reservation', event: 'Review enquiry'
         <label>Time <select name="time" required disabled><option value="">Choose a date first</option></select></label>
         <label>Guests <select name="guests" required>{Array.from({length: reservation.maxGuests}, (_, index) => <option value={index + 1} selected={index === 1}>{index + 1} {index === 0 ? 'guest' : 'guests'}</option>)}</select></label>
         <label>Dining experience <select name="experience"><option>À la carte</option>{Object.keys(tastings).map(name=><option>{name}</option>)}</select></label>
+        <label>Drink pairing <select name="flight">{Object.keys(pairingFlights).map(name=><option>{name}</option>)}</select></label>
         <label>Seating <select name="seating">{reservation.seating.map(value => <option>{value}</option>)}</select></label>
         <label>Special occasion <select name="occasion">{reservation.occasions.map(value => <option>{value}</option>)}</select></label>
         <label>Dietary requirements <input name="dietary" maxlength="160" placeholder="Optional" /></label>

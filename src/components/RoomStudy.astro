@@ -1,15 +1,49 @@
 ---
-import {seats} from '../lib/content.js';
-import {url} from '../lib/routes.js';
+import { seats } from '../lib/content.js';
+import { url } from '../lib/routes.js';
 import Photo from './Photo.astro';
 ---
-<section class="room-study wrap section-space"><p class="eyebrow">Around the table</p><h2 class="display">Choose your seat.</h2><p class="fine">Explore five imagined settings for your demonstration booking.</p>
- <div class="room-composition"><div class="room-choices">{seats.map(([name],i)=><button aria-pressed={i===0?'true':'false'}>{name} <span>↗</span></button>)}</div>
- <div>{seats.map(([name,photo,copy],i)=><figure hidden={i!==0}><Photo name={photo}/><figcaption><p>{copy}</p><a class="text-link" href={url('reservations')+'?seat='+encodeURIComponent(name)}>Choose {name.toLowerCase()} ↗</a></figcaption></figure>)}</div></div></section>
+<section class="room-atlas wrap section-space" id="dining-room" aria-labelledby="atlas-title">
+  <div class="atlas-heading"><div><p class="eyebrow"><span></span>The dining room</p><h2 class="display" id="atlas-title">Find your corner.</h2></div><p>Select a setting on the floor plan to see the view and plan your evening. Seating is illustrative.</p></div>
+  <div class="atlas-layout">
+    <div class="floor-drawing" role="group" aria-label="Illustrated seating plan">
+      <div class="floor-outline">
+        <div class="floor-wall" aria-hidden="true"></div>
+        {seats.map(([name], index) => <button type="button" class={'seat-zone zone-' + index} data-zone={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+          <span class="table-shape" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>{name}</span>
+        </button>)}
+      </div>
+      <span class="plan-entry" aria-hidden="true">↑ Entrance</span>
+    </div>
+    <div class="room-views">
+      {seats.map(([name, photo, copy], index) => <figure data-room-view hidden={index !== 0}>
+        <Photo name={photo}/><figcaption><h3>{name}</h3><p>{copy}</p>
+        <div class="room-links"><a class="text-link" href={url('reservations') + '?seat=' + encodeURIComponent(name)}>Reserve here ↗</a>
+        <a class="text-link" href={url('tasting') + '?seat=' + encodeURIComponent(name)}>Build a tasting menu →</a></div>
+        </figcaption></figure>)}
+    </div>
+  </div>
+</section>
 <script>
- import {revealPhoto} from '../lib/reveal.js';
- const room=document.querySelector('.room-study');
- const settings=[...room.querySelectorAll('figure')];
- const buttons=[...room.querySelectorAll('button')];
- buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((other,j)=>{other.setAttribute('aria-pressed',String(i===j));settings[j].hidden=i!==j;});revealPhoto(settings[i].querySelector('img'));});
+  import { revealPhoto } from '../lib/reveal.js';
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-zone]')];
+  const views = [...document.querySelectorAll<HTMLElement>('[data-room-view]')];
+  function select(index: number) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      views[i].hidden = i !== index;
+    });
+    revealPhoto(views[index].querySelector('img'));
+  }
+  buttons.forEach((button, index) => {
+    button.onclick = () => select(index);
+    button.onkeydown = event => {
+      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+      buttons[next].focus();
+      select(next);
+    };
+  });
 </script>

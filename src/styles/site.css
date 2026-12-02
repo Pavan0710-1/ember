@@ -507,3 +507,58 @@ textarea { resize: vertical; }
 @media(min-width:801px){.tasting [data-course]:nth-child(2)>img{order:2}.tasting [data-course]:nth-child(3)>img{aspect-ratio:1.2;height:auto}}
 
 .responsive-photo{display:contents}
+
+/* The dining room is drawn to show the relationship between settings. */
+.room-atlas { max-width:1320px; }
+.atlas-heading { display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px; }
+.atlas-heading h2 { margin-top:13px; }
+.atlas-heading>p { max-width:335px;color:var(--muted); }
+.atlas-layout { display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(20px,4vw,64px); align-items:stretch; }
+.floor-drawing { position:relative; min-height:425px; padding:30px 24px 46px;color:#684c39;background-color:#e3d6c4;background-image:linear-gradient(#58443512 1px,transparent 1px),linear-gradient(90deg,#58443512 1px,transparent 1px);background-size:14px 14px; }
+.floor-outline { height:100%;min-height:350px;position:relative;border:4px double #795f47; }
+.floor-outline::after { content:'';position:absolute;width:13%;height:5px;bottom:-4px;left:23%;background:#e3d6c4; }
+.plan-entry { position:absolute;bottom:14px;left:22%;font:650 10px var(--sans);letter-spacing:.12em;text-transform:uppercase; }
+.floor-wall { position:absolute;inset:0 0 0 64%;border-left:4px double #8c7259;pointer-events:none; }
+.floor-wall::before,.floor-wall::after {content:'';position:absolute;left:-3px;width:100%;top:49%;border-top:4px double #8c7259;}
+.floor-wall::after {width:5px;height:15%;top:25%;background:#e3d6c4;border:0;}
+.seat-zone { position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;color:#4e3829;font:650 clamp(10px,1vw,14px)/1.1 var(--sans);min-width:44px;min-height:48px;padding:4px; }
+.zone-0{left:5%;top:41%;width:31%;height:29%}.zone-1{left:4%;top:4%;width:55%;height:27%}.zone-2{right:2%;top:8%;width:30%;height:31%}.zone-3{left:36%;top:58%;width:25%;height:28%}.zone-4{right:3%;bottom:8%;width:28%;height:32%}
+.table-shape { display:flex;align-items:center;justify-content:space-evenly;gap:3px;width:78%;height:35px;border:1px solid currentColor;outline:3px double #9a8068;outline-offset:3px;background:#d7c6ae;position:relative;transition:background .25s,transform .3s; }
+.table-shape::before,.table-shape::after {content:'';position:absolute;top:-9px;width:58%;height:4px;border:1px solid currentColor;border-radius:3px;}
+.table-shape::after{top:auto;bottom:-9px}.table-shape i{width:11px;aspect-ratio:1;border:1px solid currentColor;border-radius:100%}
+.zone-0 .table-shape,.zone-3 .table-shape{border-radius:100%;width:40px;height:40px}.zone-0 .table-shape i:last-child,.zone-3 .table-shape i:last-child{display:none}
+.zone-1 .table-shape{width:91%;height:18px}.zone-4 .table-shape{height:51px;width:80%}
+.seat-zone[aria-pressed=true] .table-shape { background:#934624;color:#fff3df;outline-color:#934624;transform:translateY(-2px); }
+.seat-zone[aria-pressed=true]{color:#783116}.seat-zone:hover .table-shape{outline-color:#6f341b}
+.room-views figure { height:100%;display:flex;flex-direction:column; }
+.room-views img { width:100%;height:clamp(220px,23vw,350px);object-fit:cover; }
+.room-views figcaption {border-top:1px solid var(--rule);padding-top:15px;margin-top:14px;}
+.room-views h3 {font:400 clamp(32px,3.2vw,52px)/1 var(--serif);margin-bottom:7px}
+.room-views p {color:var(--muted)}.room-links{display:flex;gap:12px 20px;flex-wrap:wrap;margin-top:11px}
+.tasting-options {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;padding-bottom:8px}
+.tasting-options label{font-size:13px}.tasting-options select{margin-top:5px}
+.supper-bill {list-style:none;padding:0;margin:18px 0;border-block:1px solid #b6a18a}
+.supper-bill li {display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+.supper-bill li+li{border-top:1px solid #c8b6a3}.supper-bill small,.supper-bill strong,.supper-bill div>span{display:block}
+.supper-bill small {font:650 10px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#674e3d}
+.supper-bill strong{font:400 clamp(25px,3.1vw,38px) var(--serif)}
+.supper-bill div>span{font-size:13px}.tasting-summary .eyebrow{color:#874227}
+.is-home .hero-plate img{object-position:57% 58%}.is-home .hero-shade{background:linear-gradient(90deg,#130d0ae0 0%,#130d0a8c 33%,transparent 69%),linear-gradient(0deg,#100b09cc,transparent 29%)}
+.is-home .hero-title {font-size:clamp(100px,10vw,171px)}
+@media(max-width:700px){
+ .atlas-heading{display:block;margin-bottom:19px}.atlas-heading>p{margin-top:14px}
+ .atlas-layout{grid-template-columns:1fr}.floor-drawing{min-height:305px;padding:17px 12px 32px}.floor-outline{min-height:265px}.plan-entry{bottom:8px}
+ .room-views img{height:230px}.seat-zone{font-size:10px}.zone-3{top:63%}
+ .tasting-options{grid-template-columns:1fr 1fr;gap:9px}.tasting-options label:first-child{grid-column:1 / -1;max-width:none}
+ .is-home .hero-plate img{object-position:69% 50%}.is-home .hero-shade{background:linear-gradient(0deg,#120d0bf5 0%,#120d0bcc 36%,transparent 75%)}
+ .is-home .hero-title{font-size:clamp(83px,22vw,135px)}
+}
+.prep-pair {position:relative;isolation:isolate;overflow:hidden}
+.prep-pair input[type=range]{position:absolute;inset:0;appearance:none;width:100%;height:100%;background:none;border:0;padding:0;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.prep-pair input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:100%}
+.prep-pair:focus-within{outline:3px solid #873b23;outline-offset:4px}
+.prep-finished{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--divide)) 0 0)}
+.prep-seam{position:absolute;inset:0 auto 0 var(--divide);border-left:1px solid #fff3df;pointer-events:none}
+.prep-seam i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:1px solid #f2deca;background:#201a16;color:var(--cream);border-radius:50%;font:24px var(--serif)}
+.prep-study figcaption{font-size:12px;color:var(--muted);margin-top:10px}.ingredient-study .text-link{margin-top:18px}
+@media(max-width:600px){.hero-bottom .studio-toggle{white-space:nowrap}.hero-bottom .scroll-down{font-size:8px}}

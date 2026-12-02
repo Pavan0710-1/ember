@@ -51,6 +51,7 @@ export const animation = {
 };
 
 export const images = {
+  arrival: ['arrival.webp', 'The copper hearth and long stone counter at dinner service'],
   vessels:['vessels.webp','Black stoneware and a copper spoon in grazing amber light'],
   raw:['raw.webp','Whole carrots on a slate work surface'],
   mushrooms:['mushrooms.webp','Seared king oyster mushrooms and white bean purée'],
@@ -114,8 +115,8 @@ export const pages = {
 
 export const home = {
   eyebrow: 'FITZROY, MELBOURNE  /  WOOD-FIRED DINING',
-  titleLine: 'Dinner by',
-  titleAccent: 'firelight.',
+  titleLine: 'Pull up',
+  titleAccent: 'a chair.',
   scenes: [['The grill', 'hero'], ['The room', 'room'], ['The bar', 'negroni']],
   intro: 'Seasonal Australian produce, cooked over an open flame in the heart of Melbourne.',
   philosophyTitle: 'The art of cooking with fire.',
@@ -169,9 +170,16 @@ export const tastings = {
   'Plant-based': ['carrots','mushrooms','stonefruit'],
 };
 export const seats = [
-  ['Dining room','room','Low light, timber banquettes and the sound of dinner service.'],
+  ['Dining room','arrival','Low light, timber banquettes and the sound of dinner service.'],
   ['Hearth counter','chef','A close view of the coals and the kitchen pass.'],
   ['Private dining','table','A separate setting for an evening shared with friends.'],
   ['Table for two','table','Two places set close to the candlelight.'],
   ['Group dining','room','A long table built around sharing plates.'],
 ];
+
+// Courses use the same drink IDs and prices as the bar menu.
+export const pairingFlights = {
+  'Food only': [],
+  'Wine & aperitivo': ['pinot', 'syrah', 'negroni'],
+  'Alcohol-free': ['soda', 'tea', 'soda'],
+};

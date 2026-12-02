@@ -3,7 +3,7 @@ import { images } from '../lib/content.js';
 import { asset } from '../lib/routes.js';
 const { name, class: className, eager = false, decorative = false, id } = Astro.props;
 const [file, alt] = images[name];
-const responsive = ['hero', 'vessels'].includes(name);
+const responsive = ['hero', 'vessels', 'arrival'].includes(name);
 const sources = extension => ['small', 'full'].map((size, index) => {
   const suffix = size === 'small' ? '-small' : '';
   return asset('images/' + name + suffix + '.' + extension) + ' ' + [900,1536][index] + 'w';

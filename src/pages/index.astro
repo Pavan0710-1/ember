@@ -1,5 +1,6 @@
 ---
 import Studio from '../components/Studio.astro';
+import IngredientStudy from '../components/IngredientStudy.astro';
 import RoomStudy from '../components/RoomStudy.astro';
 import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
@@ -10,7 +11,7 @@ const featured = home.featured.map(id => menu.find(item => item.id === id));
 ---
 <Site description={seo.homeDescription}>
   <section class="hero" aria-labelledby="home-title">
-    <div class="hero-plate"><Photo name="vessels" eager /></div>
+    <div class="hero-plate"><Photo name="arrival" eager /></div>
     <div class="hero-shade"></div>
     <canvas class="embers" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
@@ -26,12 +27,12 @@ const featured = home.featured.map(id => menu.find(item => item.id === id));
       </div>
     </div>
     <div class="wrap hero-bottom">
-      <a class="scroll-down" href="#philosophy"><span><Icon name="down" size={15} /></span> Scroll to discover</a>
+      <a class="scroll-down" href="#dining-room"><span><Icon name="down" size={15} /></span> Dining room plan</a>
       <Studio />
     </div>
   </section>
   <section class="fire-sequence"><Photo name="hero" /><div class="wrap"><p class="eyebrow">At the hearth</p><h2 class="display">First, the fire.</h2></div></section>
-  <section class="ingredient-study cream"><div class="wrap"><figure class="media-reveal"><Photo name="raw"/></figure><div><p class="eyebrow">The ingredients</p><h2 class="display">Earth to ember.</h2><p>Sweet roots, blackened edges, a little acidity. Follow the carrots from the workbench to the plate.</p><details><summary>See the finished dish</summary><Photo name="carrots"/><p>Coal-roasted carrots, black garlic yoghurt and toasted hazelnuts.</p></details></div></div></section>
+  <IngredientStudy />
   <section id="philosophy" class="wrap philosophy section-space">
     <div class="kitchen-spread"><div class="philosophy-image media-reveal"><Photo name="chef" /></div><figure class="inset-photo"><Photo name="bread" /><figcaption>Hearth sourdough</figcaption></figure></div>
     <div class="philosophy-copy">

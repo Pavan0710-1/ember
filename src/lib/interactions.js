@@ -247,7 +247,7 @@ const successTitles = {
 const references = { reservation: 'TABLE', event: 'EVENT', contact: 'MSG', checkout: 'ORDER' };
 
 const fieldLabels = {
-  experience:'Dining experience', date: 'Date', time: 'Time', guests: 'Guests', seating: 'Seating', occasion: 'Occasion',
+  flight:'Drink pairing', experience:'Dining experience', date: 'Date', time: 'Time', guests: 'Guests', seating: 'Seating', occasion: 'Occasion',
   dietary: 'Dietary requirements', event: 'Event type', details: 'Event details', message: 'Message',
   name: 'Name', email: 'Email', phone: 'Phone', pickup: 'Pickup time', recipient: 'Voucher recipient',
 };
@@ -256,7 +256,7 @@ if (form) {
   const kind = form.dataset.demoForm;
   if(kind === 'reservation'){
     const params=new URLSearchParams(location.search);
-    for(const [query,name] of [['experience','experience'],['seat','seating']]){
+    for(const [query,name] of [['experience','experience'],['seat','seating'],['flight','flight']]){
       const field=form.elements.namedItem(name), value=params.get(query);
       if([...field.options].some(o=>o.value===value))field.value=value;
     }

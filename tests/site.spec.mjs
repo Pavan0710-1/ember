@@ -196,3 +196,18 @@ test('photographic cover and booking stay usable when WebGL is unavailable', asy
   await expect(page.locator('#vessel')).toBeHidden();
   await expect(page.locator('.hero-actions a').first()).toHaveAttribute('href','/reservations/');
 });
+
+test('floor plan, drinks and priced tasting itinerary reach the booking form', async ({page}) => {
+  await page.goto('/');
+  const seat = page.getByRole('button', {name:'Table for two', exact:true});
+  await seat.click();
+  await expect(seat).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('link',{name:'Build a tasting menu'}).click();
+  await expect(page.getByLabel('Dining setting')).toHaveValue('Table for two');
+  await page.getByLabel('Drink pairing').selectOption('Alcohol-free');
+  for (let step=0; step<3; step++) await page.locator('[data-forward]').click();
+  await expect(page.locator('.tasting-summary:visible')).toContainText('AUD $138');
+  await page.getByRole('link',{name:'Reserve this experience'}).click();
+  await expect(page.getByRole('combobox',{name:'Seating',exact:true})).toHaveValue('Table for two');
+  await expect(page.getByLabel('Drink pairing')).toHaveValue('Alcohol-free');
+});

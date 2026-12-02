@@ -65,3 +65,5 @@ Edit the `tastings` course IDs and `seats` descriptions in `src/lib/content.js`.
 The opening photograph and ingredient studies are original generated assets. The interactive stoneware uses original lathed geometry, procedural glaze texture, copper rims and a spoon in Three.js (MIT). Opening the viewer loads its renderer locally. Drag horizontally or use the arrow keys to turn it. Escape closes the viewer. Resizing, pointer input and scrolling request frames while the study is visible. Closing it releases its GPU resources. The photograph remains available on devices without WebGL.
 
 For a separate root-domain hosting configuration, build with the actual domain as `SITE_URL` and `BASE_PATH=/`. The existing GitHub project Pages branch uses the repository subpath.
+
+The homepage floor plan links the selected setting to both reservations and the tasting planner. Configure the settings in `seats` and the course-by-course drink IDs in `pairingFlights` in `src/lib/content.js`. The planner prices each drink from the bar menu, shows the full indicative total per guest, and passes the experience, seating and pairing to the booking form.

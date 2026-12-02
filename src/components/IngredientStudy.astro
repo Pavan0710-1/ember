@@ -1,0 +1,33 @@
+---
+import Photo from './Photo.astro';
+import { menu } from '../lib/content.js';
+import { url } from '../lib/routes.js';
+const dish = menu.find(item => item.id === 'carrots');
+---
+<section class="ingredient-study cream">
+  <div class="wrap">
+    <figure class="prep-study">
+      <div class="prep-pair" style="--divide:48%">
+        <Photo name="raw"/>
+        <div class="prep-finished"><Photo name={dish.photo}/></div>
+        <span class="prep-seam" aria-hidden="true"><i>‹ ›</i></span>
+        <input type="range" min="0" max="100" value="48" aria-label="Reveal the plated carrots" aria-describedby="prep-caption"/>
+      </div>
+      <figcaption id="prep-caption">Drag to compare the preparation and the finished plate.</figcaption>
+    </figure>
+    <div><p class="eyebrow"><span></span>The ingredients</p><h2 class="display">Earth to ember.</h2>
+    <p>From the workbench to the plate. Whole carrots meet the coals until the edges blister and the centres soften.</p>
+    <a class="text-link" href={url('menu') + '#' + dish.id}>Explore the dish ↗</a></div>
+  </div>
+</section>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('.prep-pair input');
+  if (slider) {
+    const update = () => {
+      slider.parentElement.style.setProperty('--divide', slider.value + '%');
+      slider.setAttribute('aria-valuetext', slider.value + '% finished plate');
+    };
+    update();
+    slider.addEventListener('input', update);
+  }
+</script>
