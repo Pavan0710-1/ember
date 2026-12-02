@@ -1,1 +1,0 @@
-import{n as e}from"./reveal.OH9MEFmC.js";var t=document.querySelector(`.room-study`),n=[...t.querySelectorAll(`figure`)],r=[...t.querySelectorAll(`button`)];r.forEach((t,i)=>t.onclick=()=>{r.forEach((e,t)=>{e.setAttribute(`aria-pressed`,String(i===t)),n[t].hidden=i!==t}),e(n[i].querySelector(`img`))});
